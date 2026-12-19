@@ -246,6 +246,18 @@ header .navbar-nav > .nav-item > .text-center {
     align-self: center;
 }
 
+/* Match custom experience icons (e.g. Odoo wordmark, Electron, ISO 27001) optically to FontAwesome icons */
+#experience .experience-container .tab-content .tab-pane .featuredLink img {
+    height: 1.1em;
+    width: auto !important;
+    max-width: 3.4em;
+    vertical-align: middle;
+}
+
+.dark #experience .experience-container .tab-content .tab-pane .featuredLink img[src*="odoo_logo"] {
+    filter: brightness(1.35);
+}
+
 #education .card {
     border-color: var(--secondary-color) !important;
     background-color: var(--secondary-color);

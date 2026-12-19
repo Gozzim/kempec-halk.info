@@ -19,7 +19,9 @@
                 <div class="row">
                     <div class="col-auto h-100">
                         {{ if .Site.Params.hero.button.enable }}
-                        <a href="{{ $hero.button.url | default .Site.Params.hero.button.url }}" class="btn"{{ if .Site.Params.hero.button.download }} download{{ end }}
+                        {{- $btnUrl := $hero.button.url | default .Site.Params.hero.button.url -}}
+                        {{- if strings.HasSuffix $btnUrl ".pdf" }}{{ $btnUrl = printf "%s?v=%d" $btnUrl now.Unix }}{{ end -}}
+                        <a href="{{ $btnUrl }}" class="btn"{{ if .Site.Params.hero.button.download }} download{{ end }}
 			  {{ if .Site.Params.hero.button.newPage | default true }}
                           target="_blank"
                           {{ end }}>
