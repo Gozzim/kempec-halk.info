@@ -1,4 +1,72 @@
-{{/*
-    You can add further theme extensions or customizations here if they should
-    appear in <head>.
-*/}}
+{{- /*
+    Site-level head extensions (overrides the theme's empty hook).
+
+    Automatic language selection:
+    - On every page load the visitor's browser/system languages
+      (navigator.languages) are compared with the languages configured in hugo.yaml.
+    - The first supported language wins; if none is supported, the default
+      content language (English) is used.
+    - If the current page is in a different language, the visitor is redirected
+      to the translated page (or that language's home page).
+    - A language picked manually via the language switcher is remembered for
+      the current browser session (sessionStorage), so the switcher keeps working.
+    - Search engine crawlers are never redirected.
+*/ -}}
+{{- if hugo.IsMultilingual }}
+{{- /* All languages (sorted by weight). The first one (English, weight 1) is the fallback. */ -}}
+{{- $homes := site.Home.AllTranslations -}}
+{{- $fallback := (index $homes 0).Language.Lang -}}
+{{- $supported := slice -}}
+{{- $urls := dict -}}
+{{- range $homes }}
+  {{- $supported = $supported | append .Language.Lang -}}
+  {{- $urls = merge $urls (dict .Language.Lang .RelPermalink) -}}
+{{- end -}}
+{{- range .AllTranslations }}{{ $urls = merge $urls (dict .Language.Lang .RelPermalink) }}{{ end -}}
+<script>
+    (function () {
+        var current = {{ .Language.Lang }};
+        var fallback = {{ $fallback }};
+        var supported = {{ $supported }};
+        var urls = {{ $urls }};
+        var storageKey = "pref-lang";
+
+        function stored() {
+            try { return sessionStorage.getItem(storageKey); } catch (e) { return null; }
+        }
+
+        function detect() {
+            var langs = navigator.languages && navigator.languages.length
+                ? navigator.languages
+                : [navigator.language || navigator.userLanguage || ""];
+            for (var i = 0; i < langs.length; i++) {
+                var primary = String(langs[i]).toLowerCase().split(/[-_]/)[0];
+                if (supported.indexOf(primary) !== -1) return primary;
+            }
+            return fallback;
+        }
+
+        // Remember a manual choice made in the language switcher.
+        document.addEventListener("click", function (event) {
+            var link = event.target.closest && event.target.closest('[aria-labelledby="languageDropdown"] a');
+            if (!link) return;
+            var href = link.getAttribute("href");
+            for (var lang in urls) {
+                if (urls[lang] === href) {
+                    try { sessionStorage.setItem(storageKey, lang); } catch (e) {}
+                    return;
+                }
+            }
+        });
+
+        if (/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent)) return;
+
+        var preferred = stored();
+        if (supported.indexOf(preferred) === -1) preferred = detect();
+
+        if (preferred !== current && urls[preferred]) {
+            window.location.replace(urls[preferred] + window.location.search + window.location.hash);
+        }
+    })();
+</script>
+{{- end }}

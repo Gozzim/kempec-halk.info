@@ -1,0 +1,84 @@
+# German translations for the hugo-profile theme (site-level).
+# Navigation
+[nav_about]
+other = "Über mich"
+
+[nav_experience]
+other = "Berufserfahrung"
+
+[nav_education]
+other = "Bildung"
+
+[nav_projects]
+other = "Projekte"
+
+[nav_achievements]
+other = "Erfolge"
+
+[nav_certificates]
+other = "Zertifikate"
+
+[nav_contact]
+other = "Kontakt"
+
+[search_placeholder]
+other = "Suchen..."
+
+# Sections
+[about]
+other = "Über mich"
+
+[experience]
+other = "Berufserfahrung"
+
+[education]
+other = "Bildung"
+
+[projects]
+other = "Projekte"
+
+[achievements]
+other = "Erfolge"
+
+[certificates]
+other = "Zertifikate"
+
+[contact]
+other = "Kontakt"
+
+# Contact form
+[contact_email_placeholder]
+other = "E-Mail-Adresse eingeben"
+
+[contact_message_placeholder]
+other = "Nachricht eingeben"
+
+# Footer
+[recent_posts]
+other = "Neueste Beiträge"
+
+# Common terms
+[read]
+other = "Lesen"
+
+[toc]
+other = "Inhaltsverzeichnis"
+
+[tags]
+other = "Tags"
+
+[social]
+other = "Teilen"
+
+[copyright]
+other = "Alle Rechte vorbehalten"
+
+[email_text]
+other = "Schau dir diese Seite an"
+
+[page_not_found]
+other = "Seite nicht gefunden"
+
+# Date formats
+[min_read]
+other = "Min. Lesezeit"

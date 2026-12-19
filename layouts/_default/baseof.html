@@ -5,9 +5,9 @@
   {{- partial "head.html" . -}}
   {{- block "head" . }} {{- end }}
 
-  <!-- Custom Styles -->
+  <!-- Custom Styles (cache-busted per build so CDN/browsers immediately pick up updates) -->
   {{ if .Site.Params.customCSS }}
-    <link rel="stylesheet" href="{{ (printf "%sstyle.css" (.Site.Params.staticPath | default "")) | relURL }}">
+    <link rel="stylesheet" href="{{ (printf "%sstyle.css?v=%d" (.Site.Params.staticPath | default "") now.Unix) | relURL }}">
   {{ end }}
 
   <title>

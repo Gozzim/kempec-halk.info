@@ -1,33 +1,45 @@
 {{ if hugo.IsMultilingual }}
-<li class="nav-item navbar-text dropdown">
+{{- $flags := dict "en" "images/flags/gb.svg" "de" "images/flags/de.svg" -}}
+{{- $staticPrefix := .Site.Params.staticPath | default "" -}}
+<li class="nav-item navbar-text dropdown lang-dropdown-item">
     <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button"
-        data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-        {{ with .Language }}
-            🌐
-            <span class="d-none d-md-inline">{{ .LanguageName }}</span>
-        {{ end }}
+        data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+        aria-label="Select language ({{ .Language.LanguageName }})">
+        {{- with .Language -}}
+            {{- $flag := .Params.flag | default (index $flags .Lang) -}}
+            {{- if $flag -}}
+                <img src="{{ (printf "%s%s" $staticPrefix ($flag | strings.TrimPrefix "/")) | relURL }}" alt="" class="lang-flag" width="20" height="12">
+            {{- else -}}
+                <span class="lang-globe" aria-hidden="true">🌐</span>
+            {{- end }}
+            <span class="lang-label-full">{{ .LanguageName }}</span>
+            <span class="lang-label-short">{{ upper .Lang }}</span>
+        {{- end -}}
     </a>
-    <div class="dropdown-menu shadow-lg rounded" aria-labelledby="languageDropdown">
+    <div class="dropdown-menu dropdown-menu-end shadow-lg" aria-labelledby="languageDropdown">
         {{- /* Use page translations if available, otherwise fall back to site languages */ -}}
         {{- $translations := .AllTranslations -}}
-        {{- if eq (len $translations) 1 -}}
-            {{- /* No translations for this page, use home page translations */ -}}
-            {{- range site.Home.AllTranslations -}}
-            <a class="dropdown-item text-center nav-link{{ if eq .Language.Lang $.Language.Lang }} active{{ end }}" 
-               href="{{ .RelPermalink }}" 
+        {{- $items := cond (eq (len $translations) 1) site.Home.AllTranslations $translations -}}
+        {{- range $items -}}
+            {{- $isActive := eq .Language.Lang $.Language.Lang -}}
+            {{- $flag := .Language.Params.flag | default (index $flags .Language.Lang) -}}
+            <a class="dropdown-item lang-option{{ if $isActive }} active{{ end }}"
+               href="{{ .RelPermalink }}"
+               lang="{{ .Language.Lang }}"
+               {{ if $isActive }}aria-current="true"{{ end }}
                title="{{ .Language.LanguageName }}">
-                {{ .Language.LanguageName }}
+                {{- if $flag -}}
+                    <img src="{{ (printf "%s%s" $staticPrefix ($flag | strings.TrimPrefix "/")) | relURL }}" alt="" class="lang-flag" width="20" height="12">
+                {{- else -}}
+                    <span class="lang-globe" aria-hidden="true">🌐</span>
+                {{- end }}
+                <span class="lang-name">{{ .Language.LanguageName }}</span>
+                {{- if $isActive }}
+                <svg class="lang-check" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                {{- end }}
             </a>
-            {{- end -}}
-        {{- else -}}
-            {{- /* Page has translations, use them */ -}}
-            {{- range $translations -}}
-            <a class="dropdown-item text-center nav-link{{ if eq .Language.Lang $.Language.Lang }} active{{ end }}" 
-               href="{{ .RelPermalink }}" 
-               title="{{ .Language.LanguageName }}">
-                {{ .Language.LanguageName }}
-            </a>
-            {{- end -}}
         {{- end -}}
     </div>
 </li>

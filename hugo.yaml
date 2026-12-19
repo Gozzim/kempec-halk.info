@@ -1,0 +1,723 @@
+baseURL: "https://kempec-halk.info"
+title: "Kempec Halk - Portfolio"
+theme: hugo-profile
+
+# Multilingual configuration
+# English is the default/fallback language and lives at "/", German lives at "/de/".
+# Visitors are automatically sent to the language matching their system/browser
+# language (see layouts/partials/head/extensions.html). If their language is not
+# supported, they stay on English (the language with the lowest weight is the fallback,
+# so keep English at weight 1).
+defaultContentLanguage: "en"
+defaultContentLanguageInSubdir: false
+
+languages:
+  en:
+    languageName: "English"
+    languageCode: "en-US"
+    weight: 1
+    contentDir: "content/en"
+  de:
+    languageName: "Deutsch"
+    languageCode: "de-DE"
+    weight: 2
+    contentDir: "content/de"
+    params:
+      description: Portfolio
+
+      # Hero
+      hero:
+        intro: "Servus, mein Name ist"
+        title: "Kempec Halk"
+        subtitle: "Management und IT mit Leidenschaft"
+#        content: "Ein Wirtschaftsinformatiker mit der Fähigkeit komplexe "
+        content: "Ein Wirtschaftsinformatik Absolvent mit einer Leidenschaft dafür, Struktur in komplexe dynamische Umfelder zu bringen."
+        button:
+          name: "Lebenslauf"
+          url: "/lebenslauf_kempec_halk.pdf"
+
+      # About
+      about:
+        title: "Über mich"
+        content: |-
+          Als Business Intelligence Specialist bei AVILUS nutze ich meine Expertise in der Wirtschaftsinformatik, um datenbasierte Entscheidungsfindung und strategische Planung zu unterstützen. Mein Masterabschluss von der Technischen Universität München hat mir eine solide Grundlage in analytischen und strategischen Fähigkeiten vermittelt, die ich in meiner Arbeit erfolgreich anwende. 
+
+          Mein beruflicher Werdegang umfasst Erfahrungen als Software-Entwickler mit Fokus auf Embedded Systems und Cloud-Deployment sowie als Werkstudent bei think tank Business Solutions AG. Mit Kompetenzen in agilen Methoden, Eventmanagement bei Veranstaltungen mit bis zu 5.000 Teilnehmern und Krisenmanagement arbeite ich daran, Projekte erfolgreich und effizient umzusetzen.
+
+          Mich zeichnet eine hohe Belastbarkeit und ein ausgeprägter Teamgeist aus. Immer mit dem Anspruch, komplexe Vorhaben agil und ergebnisorientiert zu realisieren.
+#          Parallel zum Studium habe ich diverse Projekte und Teams erfolgreich gesteuert. Als Eventmanager habe ich unter anderem die Gesamtverantwortung für Planung, Budgetierung und Durchführung von mehreren Großveranstaltungen mit bis zu 5.000 Gästen übernommen, Verträge verhandelt und Teams sicher durch Krisensituationen geführt. In meiner Funktion als Vorstand eines gemeinnützigen Vereins war ich für die gesamte Finanzplanung, rechtliche und geschäftliche Belange sowie die strategische und operative Weiterentwicklung der Organisation verantwortlich.
+#
+#          Als Master-Absolvent der Wirtschaftsinformatik an der Technischen Universität München (TUM) verbinde ich strategisches Denken und analytische Problemlösung mit operativen Führungskompetenzen und organisatorischen Fähigkeiten.
+        skills:
+          title: "Hier sind einige meiner Kenntnisbereiche:"
+          items:
+            - "Business Intelligence"
+            - "Datenanalyse"
+            - "Teamkoordination"
+            - "Agile Methoden"
+            - "Eventmanagement"
+            - "JavaScript"
+            - "C++"
+            - "Python"
+            - "React"
+            - "Node"
+
+      # Experience
+      experience:
+        title: "Berufliche Tätigkeiten"
+        items:
+          - company: "AVILUS GmbH"
+            companyUrl: "https://avilus.com"
+            jobs:
+              - name: "Business Intelligence Specialist"
+                date: "Mai 2026 - heute"
+                content: |
+                  Verantwortlich für die End-to-End Datenanalyse und die Bereitstellung von Business-Intelligence Lösungen zur Förderung einer datengetriebenen Unternehmenskultur.
+
+                  Aufgaben:
+                   - Unterstützung der strategischen Planung und datengestützten Entscheidungsfindung
+                   - Aufbau von Datenpipelines zum Extrahieren, Bereinigen und Konsolidieren komplexer Daten
+                   - Entwicklung skalierbarer Datenmodelle und Analyse großer Datensätze zur Identifikation von KPIs 
+                   - Erstellung nutzerorientierter Dashboards, um komplexe Zusammenhänge transparent für alle Stakeholder anwendbar zu machen
+
+                  Projekte:
+                  - **ERP-Migration**: Sichere Migration der historischen Datenbestände bei gleichbleibender Datenqualität.
+                  - **Avilus AI**: Unternehmensweite KI-Plattform mit Self-Hosted AI-Modellen, SSO-Login, Office-Dokumenten im Corporate Design, ERP-Anbindung und Datenschutzfilter für sensible Daten.
+                  - **AI-Gateway**: Zentraler Zugang für Coding Plugins und das Office-Add-In mit Nutzerbudgets und Token-Limits.
+                  - **LUC MS**: In-house LUC Management System für Flugbetrieb, Instandhaltung, Schulung und Safety-Management.
+
+                featuredItems:
+                  fontAwesomeIcons:
+                    - icon: fa-brands fa-react
+                      url: https://react.dev/
+                      tooltip: React
+                    - icon: fa-brands fa-docker
+                      url: https://www.docker.com/
+                      tooltip: Docker
+                    - icon: fa-brands fa-python
+                      url: https://python.org
+                      tooltip: Python
+                  customIcons:
+                    - icon: images/odoo_logo.svg
+                      url: "https://odoo.com"
+                      tooltip: Odoo
+          - company: "EclipseSource GmbH"
+            companyUrl: "https://eclipsesource.com"
+            jobs:
+              - name: "Freiberuflicher Full-Stack-Developer"
+                date: "März 2022 - Mai 2022"
+                content: |
+                  Erweiterung eines Semesterprojektes mit Fokus auf Embedded Systems und Cloud-Deployment.
+
+                  Aufgaben:
+                  - Erstellung einer Cloud-Infrastruktur für webbasierte C/C++ Entwicklung
+                  - Implementierung spezialisierter Debugging-Protokolle für hardwarenahe Entwicklung
+                  - Entwicklung eines Code-Deployment-Systems direkt auf Arduino Hardware 
+                  - Bereitstellung von Deployment Optionen über Docker
+                featuredItems:
+                  fontAwesomeIcons:
+                    - icon: fa-brands fa-react
+                      url: https://react.dev/
+                      tooltip: React
+                    - icon: fa-brands fa-docker
+                      url: https://www.docker.com/
+                      tooltip: Docker
+                  customIcons:
+                    - icon: /images/electronjs.svg
+                      url: "https://electronjs.org"
+                      tooltip: Electron
+
+          - company: "think tank Business Solutions AG"
+            companyUrl: "https://www.thinktank.de"
+            jobs:
+              - name: "Werkstudent"
+                date: "Nov. 2017 - Mai 2018"
+                content: |
+                  Arbeit als Werkstudent im Bereich des IT Security Consultings.
+                  
+                  Aufgaben:
+                  - Der Prüfung der internen Prozesse in Bezug auf ISO 27001
+                  - Der Aktualisierung der Dokumentation für die Zertifizierung ISO 27001
+                  - Der Trainingsvorbereitungen im Bereich IT Security
+                  - Der Prüfung von IT Security Dokumenten
+                featuredItems:
+                  customIcons:
+                    - icon: /images/ISO-27001.png
+                      url: "https://www.bsi.bund.de/dok/6604686"
+                      tooltip: ISO 27001
+
+      # Education
+      education:
+        title: "Bildungsgang"
+        items:
+          - title: "Master of Science, Wirtschaftsinformatik"
+            school:
+              name: "Technische Universität München"
+              url: "https://tum.de"
+            date: "2021 - 2025"
+            content: |-
+              In meiner Masterarbeit stelle ich eine Analysemethode für Traceroute-Daten vor, die verschiedene Metriken mit einer dynamischen Baseline kombiniert, um echte Netzwerkanomalien zuverlässig zu erkennen.
+
+              Außeruniversitäres Engagement
+                - Vorstand eines gemeinnützigen Vereins
+                - Studentische Vertretung
+                - Eventkoordination
+            featuredLink:
+              enable: true
+              name: "Masterarbeit"
+              url: "/MA_thesis.pdf"
+          - title: "Bachelor of Science, Wirtschaftsinformatik"
+            school:
+              name: "Technische Universität München"
+              url: "https://tum.de"
+            date: "2015 - 2021"
+            content: |-
+              In meiner Bachelorarbeit stelle ich einen browserbasierten Bildeditor für TUMexam vor, der das korrigieren fehlerhafter Prüfungsscans ermöglicht, um deren automatisierte Verarbeitung zu gewährleisten.
+
+              Außeruniversitäres Engagement
+                - Studentische Vertretung
+                - Eventkoordination
+            featuredLink:
+              enable: true
+              name: "Bachelorarbeit"
+              url: "/BA_thesis.pdf"
+
+      # Achievements
+      achievements:
+        title: "Ehrenamt"
+        items:
+          - title: Vereinsvorstand (2020-2023)
+            content:
+              #Dez. 2020 - Juli 2023
+              Vorstand der Studienförderung der Fachschaft MPIC e. V.
+            url: /Verein.pdf
+          - title: Vereinsmitglied (2020-2025)
+            content:
+              #Feb. 2020 - Jan. 2025
+              Mitglied der Studienförderung der Fachschaft MPIC e. V.
+          - title: Eventkoordinator (2017-2025)
+            content:
+              #Okt. 2017 - Nov. 2025
+              Bereichs-, Team- und Standleitung auf zahlreichen Veranstaltungen an der Technischen Universität München
+          - title: Fachschaftsvertretung
+            content: Einsatz als offizielle Stimme der Studierenden der School gegenüber der Universität für faire Studienbedingungen und aktive Gestaltung des Campuslebens durch Projekte und Events.
+            url: /MPIC.pdf
+          - title: Studentische Vertretung
+            content: Einsatz für die akademischen, politischen und sozialen Interessen aller Studierenden gegenüber der Universität und Gestaltung des Campuslebens durch Projekte und Events.
+            url: /asta.pdf
+
+      # Certificates
+      certificates:
+        title: "Zertifikate"
+        items:
+          - title: Information Security Foundation according to ISO/IEC 27001
+            content: Ausgestellt durch TÜV SÜD
+            url: /ISO27001.pdf
+          - title: Junior Management School (Junior Manager)
+            content: Ausgestellt durch IHK für München und Oberbayern
+            url: /jms.pdf
+
+      # Projects
+      projects:
+        title: "Projekte"
+        items:
+          - title: MeUp22
+            content: Hauptverantwortung für die Gesamtorganisation und -planung einer öffentlichen Veranstaltung mit 4.999 Besuchern
+            image: /images/projects/meup22.png
+            featured:
+              name: Website
+              link: https://www.sv.tum.de/sv/meup/
+            badges:
+              - "Event"
+            links:
+              - icon: fa-brands fa-instagram
+                url: https://www.instagram.com/reel/CkeKPVLgL_G
+          - title: SpukNix
+            content: Hauptverantwortung für die Gesamtorganisation und -planung einer öffentlichen, zweitägigen Open-Air Veranstaltung mit komplett neuem Konzept für 2.800 Besucher
+            image: /images/projects/spuknix.png
+            badges:
+              - "Event"
+            links:
+              - icon: fa-brands fa-youtube
+                url: https://www.youtube.com/watch?v=3z7Vmqp8Q98
+          - title: Unity19
+            content: Hauptverantwortung für die Gesamtorganisation und -planung einer öffentlichen Veranstaltung mit mehreren tausend Besuchern
+            image: /images/projects/unity19.png
+            featured:
+              name: Website
+              link: https://unity.bayern/
+            badges:
+              - "Event"
+            links:
+              - icon: fa-brands fa-youtube
+                url: https://www.youtube.com/watch?v=iOx25F_FNlA
+
+      # Contact
+      contact:
+        title: "Kontakt"
+        content: Mein Postfach ist immer offen. Egal, ob du Fragen hast oder einfach Hallo sagen möchtest, ich werde so schnell es geht antworten.
+        btnName: Schreib mir
+
+      footer:
+        recentPosts:
+          title: Neueste Beiträge
+
+outputs:
+  home:
+    - "HTML"
+    - "RSS"
+    - "JSON"
+  page:
+    - "HTML"
+    - "RSS"
+
+enableRobotsTXT: true
+
+#services:
+  #googleAnalytics:
+    #id: G-MEASUREMENT_ID
+  #disqus:
+    #shortname: your-disqus-shortname
+
+pagination:
+  pagerSize: 3
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: false
+
+Menus:
+  #main:
+  #  - identifier: achievements
+  #    name: Ehrenamt
+  #    title: Ehrenämter
+  #    url: #ehrenamt
+  #    weight: 1
+    #- identifier: gallery
+    #  name: Gallery
+    #  title: Blog posts
+    #  url: /gallery
+    #  weight: 2
+    #Dropdown menu
+    # - identifier: dropdown
+    #   title: Example dropdown menu
+    #   name: Dropdown
+    #   weight: 3
+    # - identifier: dropdown1
+    #   title: example dropdown 1
+    #   name: example 1
+    #   url: /#
+    #   parent: dropdown
+    #   weight: 1
+    # - identifier: dropdown2
+    #   title: example dropdown 2
+    #   name: example 2
+    #   url: /#
+    #   parent: dropdown
+    #   weight: 2
+
+# Shared settings + English (default language) texts.
+# German texts are defined above under `languages.de.params`.
+params:
+  title: "Kempec Halk - Portfolio"
+  description: Portfolio
+  # staticPath: ""  # The path to serve the static files from
+  #favicon: "/fav.png"
+
+  # Load site-specific style overrides from static/style.css
+  customCSS: true
+
+  # Whether to serve bootstrap css and js files from CDN or not. Can be set to true, "css" or "js" to choose between
+  # serving both, only the css, or only the js files through the CDN. Any other value will make so that CDN is not used.
+  # Note the lack of "" in true, it should be of boolean type.
+  useBootstrapCDN: false
+
+  # If you want to load dynamically responsive images from Cloudinary
+  # This requires your images to be uploaded + hosted on Cloudinary
+  # Uncomment and change YOUR_CLOUD_NAME to the Cloud Name in your Cloudinary console
+  # cloudinary_cloud_name: "YOUR_CLOUD_NAME"
+
+  # Whether to add mathjax support on all pages. Alternatively, you can opt-in per page by adding `mathjax: true` in the frontmatter.
+  mathjax: false
+
+  # Whether the fade animations on the home page will be enabled
+  animate: true
+
+  theme:
+    # disableThemeToggle: true
+    # defaultTheme: "light" # dark
+
+  font:
+    fontSize: 1rem # default: 1rem
+    fontWeight: 400 # default: 400
+    lineHeight: 1.5 # default: 1.5
+    textAlign: left # default: left
+
+  # color preference
+  # When using hex codes for colors, quotations must be used along with the # sign
+  # color:
+  #   textColor: "#343a40"
+  #   secondaryTextColor: "#6c757d"
+  #   textLinkColor: "#007bff"
+  #   backgroundColor: "#eaedf0"
+  #   secondaryBackgroundColor: "#64ffda1a"
+  #   primaryColor: "#007bff"
+  #   secondaryColor: "#f8f9fa"
+
+  #   darkmode:
+  #     textColor: "#e4e6eb"
+  #     secondaryTextColor: "#b0b3b8"
+  #     textLinkColor: "#ffffff"
+  #     backgroundColor: "#18191a"
+  #     secondaryBackgroundColor: "#212529"
+  #     primaryColor: "#ffffff"
+  #     secondaryColor: "#212529"
+
+  # If you want to customize the menu, you can change it here
+  navbar:
+    align: ms-auto # Left: ms-auto | center: mx-auto | right: me-auto | Default: ms-auto
+    # brandLogo: "/logo.png" # Logo for the brand | default is the favicon variable
+    # showBrandLogo: false # Show brand logo in nav bar | default is true
+    brandName: "Kempec Halk" # Brand name for the brand | default is the title variable
+    disableSearch: true
+    # searchPlaceholder: "Search"
+    stickyNavBar:
+      enable : true
+      showOnScrollUp : false
+    enableSeparator: true
+    menus:
+      disableAbout: false
+      disableExperience: false
+      disableEducation: false
+      disableProjects: false
+      disableAchievements: false
+      disableContact: false
+      disableCertificates: false
+
+  # Hero
+  hero:
+    enable: true
+    intro: "Hi, my name is"
+    title: "Kempec Halk"
+    subtitle: "Management and IT with passion"
+    content: "An Information Systems graduate with a passion for bringing structure to complex, dynamic environments."
+    image: /images/me.png
+    bottomImage:
+      enable: true
+    # roundImage: true # Make hero image circular | default false
+    button:
+      enable: true
+      name: "Resume"
+      url: "/resume_kempec_halk.pdf"
+      download: false
+      newPage: true
+    socialLinks:
+      fontAwesomeIcons:
+        - icon: fa fa-envelope
+          url: mailto:contact@kempec-halk.info
+        - icon: fab fa-linkedin
+          url: https://linkedin.com/in/kempec-halk
+        - icon: fab fa-github
+          url: https://github.com/Gozzim
+      customIcons:
+        #- icon: /fav.png
+        #  url: "https://example.com"
+
+  # About
+  about:
+    enable: true
+    title: "About Me"
+    #image: "/images/me.png"
+    content: |-
+      As a Business Intelligence Specialist at AVILUS, I use my expertise in information systems to support data-driven decision-making and strategic planning. My master's degree from the Technical University of Munich has given me a solid foundation in analytical and strategic skills, which I apply successfully in my work.
+
+      My professional background includes experience as a software developer focusing on embedded systems and cloud deployment, as well as a working student at think tank Business Solutions AG. With skills in agile methods, event management for events with up to 5,000 attendees, and crisis management, I work to deliver projects successfully and efficiently.
+
+      I am highly resilient and have a strong team spirit, always striving to realize complex projects in an agile and results-oriented way.
+    skills:
+      enable: true
+      title: "Here are some of my areas of expertise:"
+      items:
+        - "Business Intelligence"
+        - "Data Analysis"
+        - "Team Coordination"
+        - "Agile Methods"
+        - "Event Management"
+        - "JavaScript"
+        - "C++"
+        - "Python"
+        - "React"
+        - "Node"
+
+  # Experience
+  experience:
+    enable: true
+    title: "Professional Experience"
+    items:
+      - company: "AVILUS GmbH"
+        companyUrl: "https://avilus.com"
+        jobs:
+          - name: "Business Intelligence Specialist"
+            date: "May 2026 - present"
+            content: |
+              Responsible for end-to-end data analysis and the delivery of business intelligence solutions to foster a data-driven corporate culture.
+
+              Responsibilities:
+               - Supporting strategic planning and data-driven decision-making
+               - Building data pipelines to extract, clean and consolidate complex data
+               - Developing scalable data models and analyzing large datasets to identify KPIs
+               - Creating user-centric dashboards that make complex relationships transparent and actionable for all stakeholders
+
+              Projects:
+              - **ERP Migration**: Secure migration of historical data while maintaining data quality.
+              - **Avilus AI**: Company-wide AI platform with self-hosted AI models, SSO login, Office documents in corporate design, ERP integration and a privacy filter for sensitive data.
+              - **AI Gateway**: Central access point for coding plugins and the Office add-in with user budgets and token limits.
+              - **LUC MS**: In-house LUC management system for flight operations, maintenance, training and safety management.
+
+            featuredItems:
+              fontAwesomeIcons:
+                - icon: fa-brands fa-react
+                  url: https://react.dev/
+                  tooltip: React
+                - icon: fa-brands fa-docker
+                  url: https://www.docker.com/
+                  tooltip: Docker
+                - icon: fa-brands fa-python
+                  url: https://python.org
+                  tooltip: Python
+              customIcons:
+                - icon: images/odoo_logo.svg
+                  url: "https://odoo.com"
+                  tooltip: Odoo
+      - company: "EclipseSource GmbH"
+        companyUrl: "https://eclipsesource.com"
+        jobs:
+          - name: "Freelance Full-Stack Developer"
+            date: "March 2022 - May 2022"
+            content: |
+              Extension of a university project with a focus on embedded systems and cloud deployment.
+
+              Responsibilities:
+              - Building a cloud infrastructure for web-based C/C++ development
+              - Implementing specialized debugging protocols for hardware-level development
+              - Developing a code deployment system that deploys directly to Arduino hardware
+              - Providing deployment options via Docker
+            featuredItems:
+              fontAwesomeIcons:
+                - icon: fa-brands fa-react
+                  url: https://react.dev/
+                  tooltip: React
+                - icon: fa-brands fa-docker
+                  url: https://www.docker.com/
+                  tooltip: Docker
+              customIcons:
+                - icon: /images/electronjs.svg
+                  url: "https://electronjs.org"
+                  tooltip: Electron
+
+      - company: "think tank Business Solutions AG"
+        companyUrl: "https://www.thinktank.de"
+        jobs:
+          - name: "Working Student"
+            date: "Nov 2017 - May 2018"
+            #info:
+            #  content: I worked as a software developer for more than one year in Amazon.
+            content: |
+              Working student in IT security consulting.
+
+              Responsibilities:
+              - Reviewing internal processes with regard to ISO 27001
+              - Updating the documentation for ISO 27001 certification
+              - Preparing IT security trainings
+              - Reviewing IT security documents
+            featuredItems:
+              customIcons:
+                - icon: /images/ISO-27001.png
+                  url: "https://www.bsi.bund.de/dok/6604686"
+                  tooltip: ISO 27001
+
+  # Education
+  education:
+    enable: true
+    title: "Education"
+    index: false
+    items:
+      - title: "Master of Science, Information Systems"
+        school:
+          name: "Technical University of Munich"
+          url: "https://tum.de"
+        date: "2021 - 2025"
+        #GPA: "3.8 out of 5.0"
+        content: |-
+          In my master's thesis, I present an analysis method for traceroute data that combines various metrics with a dynamic baseline to reliably detect genuine network anomalies.
+
+          Extracurricular activities
+            - President of a non-profit association
+            - Student representation
+            - Event coordination
+        featuredLink:
+          enable: true
+          name: "Master's Thesis"
+          url: "/MA_thesis.pdf"
+      - title: "Bachelor of Science, Information Systems"
+        school:
+          name: "Technical University of Munich"
+          url: "https://tum.de"
+        date: "2015 - 2021"
+        #GPA: "3.9 out of 5.0"
+        content: |-
+          In my bachelor's thesis, I present a browser-based image editor for TUMexam that allows faulty exam scans to be corrected in order to ensure their automated processing.
+
+          Extracurricular activities
+            - Student representation
+            - Event coordination
+        featuredLink:
+          enable: true
+          name: "Bachelor's Thesis"
+          url: "/BA_thesis.pdf"
+      #- title: "High School"
+      #  school:
+      #    name: "Thomas Jefferson High School for Science and Technology."
+      #    url: "https://example.org"
+      #  GPA: "4.2 out of 5.0"
+      #  featuredLink:
+      #    enable: true
+      #    url: "https://example.com"
+
+  # Achievements
+  achievements:
+    enable: true
+    title: "Volunteering"
+    items:
+      - title: Association President (2020-2023)
+        content:
+          #Dec 2020 - July 2023
+          President of the Studienförderung der Fachschaft MPIC e. V. (non-profit student funding association)
+        url: /Verein.pdf
+        #image: /images/logo-blue.svg
+      - title: Association Member (2020-2025)
+        content:
+          #Feb 2020 - Jan 2025
+          Member of the Studienförderung der Fachschaft MPIC e. V. (non-profit student funding association)
+        #url: /Verein.pdf
+      - title: Event Coordinator (2017-2025)
+        content:
+          #Oct 2017 - Nov 2025
+          Area, team and booth lead at numerous events at the Technical University of Munich
+        #url: ""
+        #image: /images/achievement.jpg
+      - title: Student Council
+        content: Acting as the official voice of the school's students towards the university for fair study conditions, and actively shaping campus life through projects and events.
+        url: /MPIC.pdf
+      - title: Student Representation
+        content: Advocating for the academic, political and social interests of all students towards the university and shaping campus life through projects and events.
+        url: /asta.pdf
+
+  # Certificates
+  certificates:
+    enable: true
+    title: "Certificates"
+    items:
+      - title: Information Security Foundation according to ISO/IEC 27001
+        content: Issued by TÜV SÜD
+        url: /ISO27001.pdf
+        #image: /images/logo-blue.svg
+      - title: Junior Management School (Junior Manager)
+        content: Issued by the Munich and Upper Bavaria Chamber of Commerce and Industry (IHK)
+        #image: /images/achievement.jpg
+        url: /jms.pdf
+
+  # projects
+  projects:
+    enable: true
+    title: "Projects"
+    items:
+      - title: MeUp22
+        content: Overall responsibility for the organization and planning of a public event with 4,999 visitors
+        image: /images/projects/meup22.png
+        featured:
+          name: Website
+          link: https://www.sv.tum.de/sv/meup/
+        badges:
+          - "Event"
+        links:
+          - icon: fa-brands fa-instagram
+            url: https://www.instagram.com/reel/CkeKPVLgL_G
+      - title: SpukNix
+        content: Overall responsibility for the organization and planning of a public two-day open-air event with a completely new concept for 2,800 visitors
+        image: /images/projects/spuknix.png
+        #featured:
+        #  name: Website
+        #  link: https://django-converter.herokuapp.com
+        badges:
+          - "Event"
+        links:
+          - icon: fa-brands fa-youtube
+            url: https://www.youtube.com/watch?v=3z7Vmqp8Q98
+
+      - title: Unity19
+        content: Overall responsibility for the organization and planning of a public event with several thousand visitors
+        image: /images/projects/unity19.png
+        featured:
+          name: Website
+          link: https://unity.bayern/
+        badges:
+          - "Event"
+        links:
+          - icon: fa-brands fa-youtube
+            url: https://www.youtube.com/watch?v=iOx25F_FNlA
+
+  #Contact
+  contact:
+    enable: true
+    title: "Contact"
+    content: My inbox is always open. Whether you have a question or just want to say hello, I'll get back to you as soon as I can.
+    btnName: Write me
+    btnLink: mailto:contact@kempec-halk.info
+    # formspree:
+    #   enable: true # `contact.email` value will be ignored
+    #   formId: abcdefgh # Take it from your form's endpoint, like 'https://formspree.io/f/abcdefgh'
+    #   emailCaption: "Enter your email address"
+    #   messageCaption: "Enter your message here"
+    #   messageRows: 5
+
+  footer:
+    recentPosts:
+      path: "blogs"
+      count: 3
+      title: Recent Posts
+      enable: false
+      disableFeaturedImage: true
+    socialNetworks:
+      github: https://github.com/Gozzim
+      linkedin: https://linkedin.com/in/kempec-halk
+      #twitter: https://twitter.com
+      instagram: https://instagram.com/kempec_halk
+      #facebook: https://facebook.com
+
+  # List pages like blogs and posts
+  listPages:
+    disableFeaturedImage: true
+
+  # Single pages like blog and post
+  singlePages:
+    socialShare: true
+    readTime:
+      enable: true
+    scrollprogress:
+      enable: true
+    tags:
+      openInNewTab: true
+
+  # Translations of fixed theme texts ("Read", "Table Of Contents", "All rights reserved", ...)
+  # come from i18n/<lang>.toml (theme + this site's i18n folder), so `terms` overrides are
+  # intentionally not set here – they would force one language on every version of the site.
+
+  datesFormat:
+    article: "Jan 2, 2006"
+    articleList: "Jan 2, 2006"
+    articleRecent: "Jan 2, 2006"
+
+  #customScripts: -| # You can add custom scripts which will be added before </body> tag
+  #  <script type="text/javascript"><!-- any script here --></script>

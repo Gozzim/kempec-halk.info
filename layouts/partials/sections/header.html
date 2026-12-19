@@ -53,7 +53,7 @@
     <nav class="pt-3 navbar navbar-expand-lg {{ if .Site.Params.animate }}animate{{ end }}">
         <div class="container-fluid mx-xs-2 mx-sm-5 mx-md-5 mx-lg-5">
             <!-- navbar brand -->
-            <a class="navbar-brand primary-font text-wrap" href="{{ .Site.Home.RelPermalink }}">
+            <a class="navbar-brand primary-font text-wrap" href="{{ .Site.Home.RelPermalink }}#">
                 {{ if and (or (.Site.Params.favicon) (.Site.Params.navbar.brandLogo)) (.Site.Params.navbar.showBrandLogo | default true) }}
                 <img src="{{ .Site.Params.navbar.brandLogo | default .Site.Params.favicon }}" width="30" height="30"
                     class="d-inline-block align-top">
@@ -124,6 +124,16 @@
                     </li>
                     {{ end }}
 
+                    {{ if and (.Site.Params.certificates.enable | default false) (not (.Site.Params.navbar.menus.disableCertificates | default false)) }}
+                    {{- $certificates := .Site.Language.Params.certificates | default .Site.Params.certificates -}}
+                    <li class="nav-item navbar-text">
+                        <a class="nav-link" href="{{ .Site.Home.RelPermalink }}#certificates"
+                            aria-label="certificates">
+                            {{ $certificates.title | default (i18n "nav_certificates") }}
+                        </a>
+                    </li>
+                    {{ end }}
+
                     {{ if and (.Site.Params.achievements.enable | default false) (not (.Site.Params.navbar.menus.disableAchievements | default false)) }}
                     <li class="nav-item navbar-text">
                         <a class="nav-link" href="{{ .Site.Home.RelPermalink }}#achievements"
@@ -175,6 +185,10 @@
                     </li>
                     {{end}}
                     {{end}}
+
+                    {{ if or hugo.IsMultilingual (not (.Site.Params.theme.disableThemeToggle | default false)) }}
+                    <li class="nav-item navbar-utility-divider" aria-hidden="true"></li>
+                    {{ end }}
 
                     {{- partial "sections/language-switcher.html" . -}}
 
